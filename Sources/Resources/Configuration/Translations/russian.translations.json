@@ -5,8 +5,8 @@
   "Commands.Experience.DeltaNotSpecified": "<color=#e67c7c>Изменение опыта не указано.</color>",
   "Commands.Experience.DeltaNotInteger": "<color=#e67c7c>Значение должно быть целочисленным.</color>",
   "Commands.Immortality.NotHost": "<color=#e67c7c>Эта команда доступна только владельцу лобби.</color>",
-  "Commands.Immortality.Enabled": "<color=#79e0be>Режим бессмертия включен.</color>",
-  "Commands.Immortality.Disabled": "<color=#79e0be>Режим бессмертия отключен.</color>",
+  "Commands.Immortality.Enabled": "<color=#79abe0>[{0}] {1} • Режим бессмертия: <color=#79e07c>включен</color>.</color>",
+  "Commands.Immortality.Disabled": "<color=#79abe0>[{0}] {1} • Режим бессмертия: <color=#e08779>отключен</color>.</color>",
   "Commands.Item.InvalidParameters": "<color=#e67c7c>Недопустимые параметры.</color>",
   "Commands.Item.ItemNotFound": "<color=#e67c7c>Предмет \"{0}\" не найден.</color>",
   "Commands.ListItems.Separator": "<color=#686b66>, </color>",
@@ -76,6 +76,7 @@
   "Commands.Weather.Client": "<color=#79e0be>Локальное состояние погоды установлено: {0}.</color>\n<color=#97b8ad>Используйте команду без параметров, чтобы синхронизироваться с хостом.</color>",
   "Commands.Weather.State.Enabled": "<color=#79e07c>включена</color>",
   "Commands.Weather.State.Disabled": "<color=#e08779>отключена</color>",
-  "Services.ClientHello.JoinMessage.GlobalNickname": " (@{0})",
-  "Services.ClientHello.JoinMessage": "<color=#9878de>[{0}] {1} использует FluffUtilities {2}</color>"
+  "Services.ClientHello.JoinMessage": "<color=#9878de>{0} использует FluffUtilities {2}</color>",
+  "Helpers.Player.UniversalIdentityDisplay.GlobalNickname": "(@{0})",
+  "Helpers.Player.UniversalIdentityDisplay": "[{0}] {1}{2}"
 }

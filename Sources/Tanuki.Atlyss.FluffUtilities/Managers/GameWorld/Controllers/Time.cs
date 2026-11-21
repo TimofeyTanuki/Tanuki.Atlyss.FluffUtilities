@@ -117,8 +117,6 @@ public sealed class Time
     {
         MapInstance mapInstance = MapInstance;
 
-        System.Console.WriteLine($"{mapInstance._mapName}");
-
         if (!mapInstance)
             return;
 

@@ -1,66 +1,94 @@
-﻿using Tanuki.Atlyss.API.Core.Commands;
+﻿using System.Collections.Generic;
+using Tanuki.Atlyss.API.Core.Commands;
+using Tanuki.Atlyss.FluffUtilities.Extensions;
 using Tanuki.Atlyss.FluffUtilities.Helpers;
 
 namespace Tanuki.Atlyss.FluffUtilities.Commands;
 
-[CommandMetadata(EExecutionSide.Client, typeof(Core.Policies.Commands.Caller.Player))]
+[CommandMetadata(EExecutionSide.Server, typeof(Core.Policies.Commands.Caller.Player))]
 internal sealed class Immortality : ICommand
 {
-    private static bool state;
+    private static readonly HashSet<Player> ImmortalPlayers;
+    private static Game.Providers.Player PlayerProvider => Game.Tanuki.Instance.Providers.Player;
 
     static Immortality()
     {
-        state = false;
+        ImmortalPlayers = [];
 
-        Main.Instance.OnUnload += Disable;
-        Game.Patches.AtlyssNetworkManager.OnStopClient.OnPrefix += Disable;
+        Main.Instance.OnUnload += OnUnload;
+        Game.Patches.AtlyssNetworkManager.OnStopClient.OnPrefix += OnStopClient;
+    }
+
+    private static void OnStopClient()
+    {
+        PlayerProvider.OnPlayerRemoved -= OnPlayerRemoved;
+        OnUnload();
+    }
+
+    private static void OnPlayerRemoved(Player player) =>
+        Disable(player);
+
+    private static void OnUnload()
+    {
+        ImmortalPlayers.Clear();
+        StopObserving();
     }
 
     public void Execute(IContext context)
     {
-        Player player = Player._mainPlayer;
+        Core.Types.Commands.Callers.Player caller = (Core.Types.Commands.Callers.Player)context.Caller;
+        Player player = caller.player;
 
-        if (!player._isHostPlayer)
-        {
-            Chat.AddTranslatedMessage("Commands.Immortality.NotHost");
+        if (!player)
             return;
-        }
 
-        if (state)
-        {
-            Disable();
-            player._pSound._aSrcGeneral.PlayOneShot(player._pSound._lockoutSound);
-            Chat.AddTranslatedMessage("Commands.Immortality.Disabled");
-        }
+        if (ImmortalPlayers.Contains(player))
+            Disable(player);
         else
-        {
-            Enable();
-            player._pSound._aSrcGeneral.PlayOneShot(player._pSound._lockonSound);
-            Chat.AddTranslatedMessage("Commands.Immortality.Enabled");
-        }
+            Enable(player);
     }
 
-    private static void Enable()
+    private void Enable(Player player)
     {
-        if (state)
+        if (!ImmortalPlayers.Add(player))
             return;
 
-        state = true;
+        player._pVisual.Rpc_VanitySparkleEffect();
+        Chat.SendTranslatedGlobalMessage("Commands.Immortality.Enabled", player.GetUniversalIdentityDisplay());
+
+        if (ImmortalPlayers.Count > 1)
+            return;
+
+        StartObserving();
+    }
+
+    private static void Disable(Player player)
+    {
+        if (!ImmortalPlayers.Remove(player))
+            return;
+
+        player._pVisual.Rpc_PoofSmokeEffect();
+        Chat.SendTranslatedGlobalMessage("Commands.Immortality.Disabled", player.GetUniversalIdentityDisplay());
+
+        if (ImmortalPlayers.Count == 0)
+            StopObserving();
+    }
+
+    private static void StartObserving()
+    {
+        PlayerProvider.OnPlayerRemoved += OnPlayerRemoved;
         Game.Patches.StatusEntity.Take_Damage.OnPrefix += OnStatusEntityTakeDamagePrefix;
     }
 
-    private static void Disable()
+    private static void StopObserving()
     {
-        if (!state)
-            return;
-
-        state = false;
         Game.Patches.StatusEntity.Take_Damage.OnPrefix -= OnStatusEntityTakeDamagePrefix;
+        PlayerProvider.OnPlayerRemoved -= OnPlayerRemoved;
     }
 
     private static void OnStatusEntityTakeDamagePrefix(StatusEntity StatusEntity, ref DamageStruct DamageStruct, ref bool ShouldAllow)
     {
-        if (!StatusEntity.isLocalPlayer)
+        if (!ImmortalPlayers.Contains(StatusEntity._isPlayer))
             return;
 
         ShouldAllow = false;

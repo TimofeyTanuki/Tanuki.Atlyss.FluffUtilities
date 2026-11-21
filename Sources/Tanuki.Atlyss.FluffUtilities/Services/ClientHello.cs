@@ -8,10 +8,8 @@ namespace Tanuki.Atlyss.FluffUtilities.Services;
 public sealed class ClientHello
 {
     private static Network.Routers.Packets packetRouter = null!;
-
     private readonly Packets.ClientHello clientHelloPacket;
-
-    private readonly Dictionary<Player, Packets.ClientHello> clientHelloData = [];
+    private readonly Dictionary<Player, Packets.ClientHello> clientHelloData;
 
     public IReadOnlyDictionary<Player, Packets.ClientHello> ClientHelloData => clientHelloData;
 
@@ -29,6 +27,8 @@ public sealed class ClientHello
         {
             Version = PluginInfo.VERSION
         };
+
+        clientHelloData = [];
     }
 
     private void SetWaitForFirstLoadState(bool state)
@@ -36,7 +36,7 @@ public sealed class ClientHello
         if (waitForFirstLoad == state)
             return;
 
-        if (waitForFirstLoad)
+        if (state)
             Game.Patches.LoadSceneManager.Init_LoadScreenDisable.OnPostfix += OnFirstLoad;
         else
             Game.Patches.LoadSceneManager.Init_LoadScreenDisable.OnPostfix -= OnFirstLoad;
@@ -97,10 +97,7 @@ public sealed class ClientHello
 
         Chat.AddTranslatedMessage(
             "Services.ClientHello.JoinMessage",
-            player.netId,
-            player._nickname,
-            string.IsNullOrEmpty(player._globalNickname) ?
-                string.Empty : Main.Translate("Services.ClientHello.JoinMessage.GlobalNickname", player._globalNickname),
+            player.GetUniversalIdentityDisplay(),
             clientHello.Version
         );
     }
@@ -110,14 +107,13 @@ public sealed class ClientHello
         if (AtlyssNetworkManager._current._soloMode)
             return;
 
-        Game.Patches.LoadSceneManager.Init_LoadScreenDisable.OnPostfix += OnFirstLoad;
+        SetWaitForFirstLoadState(true);
     }
 
     private void OnStopClient()
     {
-        Game.Patches.LoadSceneManager.Init_LoadScreenDisable.OnPostfix -= OnFirstLoad;
+        SetWaitForFirstLoadState(false);
 
-        SetWaitForFirstLoadState(true);
         clientHelloData.Clear();
     }
 }
