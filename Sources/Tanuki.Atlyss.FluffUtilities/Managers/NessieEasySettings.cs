@@ -14,15 +14,13 @@ namespace Tanuki.Atlyss.FluffUtilities.Managers;
 internal sealed class NessieEasySettings
 {
     public const string GUID = "EasySettings";
-    private static NessieEasySettings? instance;
-
     public readonly bool IsAvailable = false;
 
     private readonly HashSet<Action> pendingActions = [];
 
     public event Action<SettingsTab>? OnModSettingsTabInitialized;
 
-    private NessieEasySettings()
+    internal NessieEasySettings()
     {
         if (!BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(GUID))
             return;
@@ -31,13 +29,6 @@ internal sealed class NessieEasySettings
         Settings.OnInitialized.AddListener(OnInitialized);
         Settings.OnApplySettings.AddListener(OnApplySettings);
     }
-
-    public static NessieEasySettings GetInstance()
-    {
-        instance ??= new();
-        return instance;
-    }
-
 
     /// <summary>
     /// Implements <see cref="AddPendingUpdate(ESettingsUpdate)"/> for classes:

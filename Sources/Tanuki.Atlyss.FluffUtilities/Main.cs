@@ -33,7 +33,7 @@ public sealed class Main : Core.Bases.Plugin
             FreeCamera = new(),
             GameWorld = new(),
             Game = new(),
-            NessieEasySettings = NessieEasySettings.GetInstance()
+            NessieEasySettings = new()
         };
 
         services = new()
