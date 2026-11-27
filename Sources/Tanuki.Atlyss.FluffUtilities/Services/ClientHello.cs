@@ -7,7 +7,7 @@ namespace Tanuki.Atlyss.FluffUtilities.Services;
 
 public sealed class ClientHello
 {
-    private static Network.Routers.Packets packetRouter = null!;
+    private static Network.Routers.Packets packetsRouter = null!;
     private readonly Packets.ClientHello clientHelloPacket;
     private readonly Dictionary<Player, Packets.ClientHello> clientHelloData;
 
@@ -48,7 +48,7 @@ public sealed class ClientHello
     {
         SetWaitForFirstLoadState(false);
 
-        packetRouter.SendPacketToLobbyChat(clientHelloPacket);
+        packetsRouter.SendPacketToLobbyChat(clientHelloPacket);
     }
 
     private void OnGameInitialized()
@@ -68,13 +68,13 @@ public sealed class ClientHello
         if (!ulong.TryParse(player._steamID, out ulong steamId))
             return;
 
-        packetRouter.SendPacketToUser(new(steamId), clientHelloPacket, out EResult _);
+        packetsRouter.SendPacketToUser(new(steamId), clientHelloPacket, out EResult _);
     }
 
     private void OnNetworkInitialized()
     {
         Network.Tanuki network = Network.Tanuki.Instance;
-        packetRouter = network.Routers.Packet;
+        packetsRouter = network.Routers.Packets;
 
         network.Registers.Packets.Register<Packets.ClientHello>();
         network.Managers.Packets.AddHandler<Packets.ClientHello>(HandleClientInfoPacket);
