@@ -5,7 +5,7 @@
   <Target Name="Solution_Build" AfterTargets="Build">
     <ItemGroup>
       <Plugins Include="$(TargetDir)*.dll" />
-      <Config Include="$(SolutionDir)Resources\Configuration\**\*.json" />
+      <Config Include="$(SolutionDir)Resources\Configuration\**\*" />
     </ItemGroup>
 
     <Copy SourceFiles="@(Config)" DestinationFolder="$(OutputConfigDir)" SkipUnchangedFiles="true" />

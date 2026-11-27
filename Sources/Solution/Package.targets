@@ -3,7 +3,7 @@
   <Target Name="Package_Compile" AfterTargets="Build" Condition="$(Configuration) == 'Release'">
     <ItemGroup>
       <Plugins Include="$(TargetDir)*.dll" />
-      <Config Include="$(SolutionDir)Resources\Configuration\**\*.json" />
+      <Config Include="$(SolutionDir)Resources\Configuration\**\*" />
     </ItemGroup>
 
     <Copy SourceFiles="@(Config)" DestinationFolder="$(PackageConfigDir)" SkipUnchangedFiles="true" />

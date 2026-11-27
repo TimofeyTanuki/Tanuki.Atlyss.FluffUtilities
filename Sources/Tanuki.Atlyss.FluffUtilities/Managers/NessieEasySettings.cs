@@ -66,7 +66,6 @@ internal sealed class NessieEasySettings
 
     private void OnApplySettings()
     {
-
         if (pendingActions.Count == 0)
             return;
 

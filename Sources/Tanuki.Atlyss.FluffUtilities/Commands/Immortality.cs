@@ -37,7 +37,7 @@ internal sealed class Immortality : ICommand
     public void Execute(IContext context)
     {
         Core.Types.Commands.Callers.Player caller = (Core.Types.Commands.Callers.Player)context.Caller;
-        Player player = caller.player;
+        Player player = caller.Instance;
 
         if (!player)
             return;
