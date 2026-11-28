@@ -90,9 +90,10 @@ public sealed class ClientHello
         if (player.isLocalPlayer)
             return;
 
+        bool updatedPacket = clientHelloData.ContainsKey(player);
         clientHelloData[player] = clientHello;
 
-        if (waitForFirstLoad)
+        if (waitForFirstLoad || updatedPacket)
             return;
 
         Chat.AddTranslatedMessage(
