@@ -13,6 +13,8 @@ public sealed class ClientHello
 
     public IReadOnlyDictionary<Player, Packets.ClientHello> ClientHelloData => clientHelloData;
 
+    public bool ShouldSendMessageOnPluginClientJoined => Configuration.Instance.ClientHello.OtherPluginClientJoinMessage.Value;
+
     private bool waitForFirstLoad = false;
 
     public ClientHello()
@@ -93,7 +95,7 @@ public sealed class ClientHello
         bool updatedPacket = clientHelloData.ContainsKey(player);
         clientHelloData[player] = clientHello;
 
-        if (waitForFirstLoad || updatedPacket)
+        if (waitForFirstLoad || updatedPacket || !ShouldSendMessageOnPluginClientJoined)
             return;
 
         Chat.AddTranslatedMessage(

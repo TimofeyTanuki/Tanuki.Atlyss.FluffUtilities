@@ -14,6 +14,7 @@ internal sealed class Configuration
     public Hotkeys Hotkeys;
     public General General;
     public RaceParametersOverride RaceParameters;
+    public ClientHello ClientHello;
 
     public static void Initialize(ConfigFile configFile)
     {
@@ -32,5 +33,6 @@ internal sealed class Configuration
         Hotkeys = new(configFile);
         General = new(configFile);
         RaceParameters = new(configFile);
+        ClientHello = new(configFile);
     }
 }
