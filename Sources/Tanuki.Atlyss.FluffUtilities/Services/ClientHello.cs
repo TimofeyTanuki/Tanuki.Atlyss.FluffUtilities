@@ -1,7 +1,10 @@
 ﻿using Steamworks;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using Tanuki.Atlyss.FluffUtilities.Extensions;
 using Tanuki.Atlyss.FluffUtilities.Helpers;
+using UnityEngine;
 
 namespace Tanuki.Atlyss.FluffUtilities.Services;
 
@@ -14,6 +17,7 @@ public sealed class ClientHello
     public IReadOnlyDictionary<Player, Packets.ClientHello> ClientHelloData => clientHelloData;
 
     public bool ShouldSendMessageOnPluginClientJoined => Configuration.Instance.ClientHello.OtherPluginClientJoinMessage.Value;
+    public bool ShouldShowUniversalPresenceOnJoin => Configuration.Instance.ClientHello.UniversalPresenceOnJoin.Value;
 
     private bool waitForFirstLoad = false;
 
@@ -46,9 +50,44 @@ public sealed class ClientHello
         waitForFirstLoad = state;
     }
 
+    private IEnumerator PlayUniversalPresenceOnJoin()
+    {
+        static IEnumerator Run(Action action)
+        {
+            action();
+            yield break;
+        }
+
+        static IEnumerator Wait(float seconds)
+        {
+            yield return new WaitForSeconds(seconds);
+        }
+
+        Func<IEnumerator>[] presenceActions =
+        [
+            () => Wait(0.2f),
+            () => Run(() => Player._mainPlayer._pVisual.Cmd_VanitySparkleEffect()),
+            () => Wait(0.3f),
+            () => Run(() => Player._mainPlayer._pVisual.Cmd_PoofSmokeEffect()),
+            () => Wait(0.3f),
+            () => Run(() => Player._mainPlayer._pVisual.Cmd_PlayTeleportEffect())
+        ];
+
+        foreach (Func<IEnumerator> presenceAction in presenceActions)
+        {
+            if (!Player._mainPlayer)
+                yield break;
+
+            yield return presenceAction();
+        }
+    }
+
     private void OnFirstLoad()
     {
         SetWaitForFirstLoadState(false);
+
+        if (ShouldShowUniversalPresenceOnJoin && !AtlyssNetworkManager._current._soloMode)
+            Main.Instance.StartCoroutine(PlayUniversalPresenceOnJoin());
 
         packetsRouter.SendPacketToLobbyChat(clientHelloPacket);
     }
