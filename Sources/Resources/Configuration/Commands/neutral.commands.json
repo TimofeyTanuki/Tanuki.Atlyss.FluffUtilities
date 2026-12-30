@@ -156,7 +156,7 @@
       "steam"
     ],
     "Help": "Open the player's Steam profile.",
-    "Syntax": "<nickname>"
+    "Syntax": "<SteamID|NetID|nickname>"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.TeleportToPlayer": {
     "Names": [

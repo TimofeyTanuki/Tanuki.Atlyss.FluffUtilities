@@ -156,7 +156,7 @@
       "steam"
     ],
     "Help": "Открыть Steam профиль игрока.",
-    "Syntax": "<никнейм>"
+    "Syntax": "<SteamID|NetID|никнейм>"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.TeleportToPlayer": {
     "Names": [
