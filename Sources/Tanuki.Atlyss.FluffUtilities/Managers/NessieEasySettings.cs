@@ -19,6 +19,7 @@ internal sealed class NessieEasySettings
     private readonly HashSet<Action> pendingActions = [];
 
     public event Action<SettingsTab>? OnModSettingsTabInitialized;
+    public event Action? OnSettingsApplied;
 
     internal NessieEasySettings()
     {
@@ -27,7 +28,7 @@ internal sealed class NessieEasySettings
 
         IsAvailable = true;
         Settings.OnInitialized.AddListener(OnInitialized);
-        Settings.OnApplySettings.AddListener(OnApplySettings);
+        Settings.OnApplySettings.AddListener(ApplySettingsHandler);
     }
 
     /// <summary>
@@ -64,7 +65,7 @@ internal sealed class NessieEasySettings
         OnModSettingsTabInitialized?.Invoke(settingsTab);
     }
 
-    private void OnApplySettings()
+    private void ApplySettingsHandler()
     {
         if (pendingActions.Count == 0)
             return;
@@ -74,5 +75,7 @@ internal sealed class NessieEasySettings
 
         foreach (Action action in actions)
             action();
+
+        OnSettingsApplied?.Invoke();
     }
 }

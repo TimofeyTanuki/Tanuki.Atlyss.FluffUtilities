@@ -17,6 +17,20 @@ internal sealed class Immortality : ICommand
 
         Main.Instance.OnUnload += OnUnload;
         Game.Patches.AtlyssNetworkManager.OnStopClient.OnPrefix += OnStopClient;
+        Main.Instance.Managers.NessieEasySettings.OnSettingsApplied += OnSettingsApplied;
+    }
+
+    private static void OnSettingsApplied()
+    {
+        if (Configuration.Instance.Commands.AllowPrivilegedCommandsForAll.Value)
+            return;
+
+        bool saveHostState = ImmortalPlayers.Contains(Player._mainPlayer);
+
+        ImmortalPlayers.Clear();
+
+        if (saveHostState)
+            ImmortalPlayers.Add(Player._mainPlayer);
     }
 
     private static void OnStopClient()
@@ -40,6 +54,9 @@ internal sealed class Immortality : ICommand
         Player player = caller.Instance;
 
         if (!player)
+            return;
+
+        if (!player._isHostPlayer && !Configuration.Instance.Commands.AllowPrivilegedCommandsForAll.Value)
             return;
 
         if (ImmortalPlayers.Contains(player))
