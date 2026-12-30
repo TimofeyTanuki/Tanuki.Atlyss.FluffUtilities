@@ -1,29 +1,4 @@
 {
-  "Tanuki.Atlyss.FluffUtilities.Commands.FreeCamera": {
-    "Names": [
-      "freecamera",
-      "freecam"
-    ],
-    "Help": "Free camera mode.",
-    "Syntax": null
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.SteamProfile": {
-    "Names": [
-      "steamprofile",
-      "steam"
-    ],
-    "Help": "Open the player's Steam profile.",
-    "Syntax": "<nickname>"
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.NoSkillCooldown": {
-    "Names": [
-      "noskillcooldown",
-      "noskillcd",
-      "nsc"
-    ],
-    "Help": "Toggle the skill cooldown timer.",
-    "Syntax": null
-  },
   "Tanuki.Atlyss.FluffUtilities.Commands.AutoPickup": {
     "Names": [
       "autopickup",
@@ -31,6 +6,14 @@
     ],
     "Help": "Automatic item pickup.",
     "Syntax": "[radius]"
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.CompleteQuest": {
+    "Names": [
+      "complete-quest",
+      "cq"
+    ],
+    "Help": "Complete accepted quests.",
+    "Syntax": "<name|*>"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Currency": {
     "Names": [
@@ -54,6 +37,30 @@
     "Help": "Enchant the item in the first (top left) slot on the equipment tab.",
     "Syntax": "<[damage type]> [modifier ID]"
   },
+  "Tanuki.Atlyss.FluffUtilities.Commands.Experience": {
+    "Names": [
+      "experience",
+      "exp"
+    ],
+    "Help": "Add or remove experience.",
+    "Syntax": "<delta>"
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.FreeCamera": {
+    "Names": [
+      "freecamera",
+      "freecam"
+    ],
+    "Help": "Free camera mode.",
+    "Syntax": null
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.GetQuest": {
+    "Names": [
+      "get-quest",
+      "gq"
+    ],
+    "Help": "Get a quest.",
+    "Syntax": "<name>"
+  },
   "Tanuki.Atlyss.FluffUtilities.Commands.Heal": {
     "Names": [
       "heal"
@@ -67,6 +74,14 @@
       "god"
     ],
     "Help": "Immortality mode.",
+    "Syntax": null
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.InfiniteJumps": {
+    "Names": [
+      "infinitejumps",
+      "jumps"
+    ],
+    "Help": "Infinite jumps.",
     "Syntax": null
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Item": {
@@ -94,13 +109,13 @@
     "Help": "Display a list of players.",
     "Syntax": null
   },
-  "Tanuki.Atlyss.FluffUtilities.Commands.InfiniteJumps": {
+  "Tanuki.Atlyss.FluffUtilities.Commands.ListQuests": {
     "Names": [
-      "infinitejumps",
-      "jumps"
+      "list-quests",
+      "lq"
     ],
-    "Help": "Infinite jumps.",
-    "Syntax": null
+    "Help": "Display a list of quests.",
+    "Syntax": "[search]"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.MoveSpeed": {
     "Names": [
@@ -109,6 +124,39 @@
     ],
     "Help": "Change the movement speed.",
     "Syntax": "[speed]"
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.NoClip": {
+    "Names": [
+      "noclip",
+      "fly"
+    ],
+    "Help": "No clip mode.",
+    "Syntax": null
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.NoSkillCooldown": {
+    "Names": [
+      "noskillcooldown",
+      "noskillcd",
+      "nsc"
+    ],
+    "Help": "Toggle the skill cooldown timer.",
+    "Syntax": null
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.NoSkillTimer": {
+    "Names": [
+      "noskilltimer",
+      "nst"
+    ],
+    "Help": "Toggle the skill timer.",
+    "Syntax": null
+  },
+  "Tanuki.Atlyss.FluffUtilities.Commands.SteamProfile": {
+    "Names": [
+      "steamprofile",
+      "steam"
+    ],
+    "Help": "Open the player's Steam profile.",
+    "Syntax": "<nickname>"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.TeleportToPlayer": {
     "Names": [
@@ -119,54 +167,6 @@
     ],
     "Help": "Teleport to a player.",
     "Syntax": "<SteamID|NetID|nickname>"
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.Experience": {
-    "Names": [
-      "experience",
-      "exp"
-    ],
-    "Help": "Add or remove experience.",
-    "Syntax": "<delta>"
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.NoSkillTimer": {
-    "Names": [
-      "noskilltimer",
-      "nst"
-    ],
-    "Help": "Toggle the skill timer.",
-    "Syntax": null
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.NoClip": {
-    "Names": [
-      "noclip",
-      "fly"
-    ],
-    "Help": "No clip mode.",
-    "Syntax": null
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.ListQuests": {
-    "Names": [
-      "list-quests",
-      "lq"
-    ],
-    "Help": "Display a list of quests.",
-    "Syntax": "[search]"
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.GetQuest": {
-    "Names": [
-      "get-quest",
-      "gq"
-    ],
-    "Help": "Get a quest.",
-    "Syntax": "<name>"
-  },
-  "Tanuki.Atlyss.FluffUtilities.Commands.CompleteQuest": {
-    "Names": [
-      "complete-quest",
-      "cq"
-    ],
-    "Help": "Complete accepted quests.",
-    "Syntax": "<name|*>"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Time": {
     "Names": [
