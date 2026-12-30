@@ -2,7 +2,7 @@
   "name": "Tanuki_Atlyss_FluffUtilities",
   "version_number": "1.2.0",
   "website_url": "https://github.com/TimofeyTanuki/Tanuki.Atlyss.FluffUtilities",
-  "description": "Multifunctional plugin for ATLYSS. Change character appearance sliders, auto-pickup, free camera, no clip, hotkeys, a bunch of auxiliary commands, and more.",
+  "description": "Multifunctional plugin for ATLYSS. Adjustable character appearance sliders, auto-pickup, free camera, no clip, hotkeys, a bunch of auxiliary commands, and more.",
   "dependencies":
   [
     "BepInEx-BepInExPack-5.4.2305",
