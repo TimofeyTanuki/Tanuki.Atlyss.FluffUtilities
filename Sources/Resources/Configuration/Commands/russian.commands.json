@@ -27,7 +27,7 @@
     "Names": [
       "disenchant"
     ],
-    "Help": "Снять зачарование с предмета, находящийся в первом (левом верхнем) слоте на вкладке экипировки.",
+    "Help": "Снять зачарование с предмета, находящегося в первом (левом верхнем) слоте на вкладке экипировки.",
     "Syntax": null
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Enchant": {
@@ -155,7 +155,7 @@
       "steamprofile",
       "steam"
     ],
-    "Help": "Открыть Steam профиль игрока.",
+    "Help": "Открыть Steam-профиль игрока.",
     "Syntax": "<SteamID|NetID|никнейм>"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.TeleportToPlayer": {

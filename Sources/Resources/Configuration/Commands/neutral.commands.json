@@ -27,14 +27,14 @@
     "Names": [
       "disenchant"
     ],
-    "Help": "Remove the enchantment from the item in the first (top left) slot on the equipment tab.",
+    "Help": "Remove the enchantment from the item in the first (top-left) slot on the equipment tab.",
     "Syntax": null
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Enchant": {
     "Names": [
       "enchant"
     ],
-    "Help": "Enchant the item in the first (top left) slot on the equipment tab.",
+    "Help": "Enchant the item in the first (top-left) slot on the equipment tab.",
     "Syntax": "<[damage type]> [modifier ID]"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Experience": {
