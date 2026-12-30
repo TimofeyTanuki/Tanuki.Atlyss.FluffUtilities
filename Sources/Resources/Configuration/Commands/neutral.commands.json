@@ -173,7 +173,7 @@
       "time"
     ],
     "Help": "Set the time.",
-    "Syntax": "[time]"
+    "Syntax": "[time] [AM|PM]"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Weather": {
     "Names": [

@@ -35,7 +35,7 @@
       "enchant"
     ],
     "Help": "Зачаровать предмет, находящийся в первом (левом верхнем) слоте на вкладке экипировки.",
-    "Syntax": "[тип урона] [ID модификатора]"
+    "Syntax": "<[тип урона]> [ID модификатора]"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Experience": {
     "Names": [
@@ -173,7 +173,7 @@
       "time"
     ],
     "Help": "Установить время.",
-    "Syntax": "[время]"
+    "Syntax": "[время] [AM|PM]"
   },
   "Tanuki.Atlyss.FluffUtilities.Commands.Weather": {
     "Names": [
