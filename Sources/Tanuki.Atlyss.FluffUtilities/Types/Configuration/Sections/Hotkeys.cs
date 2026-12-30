@@ -80,8 +80,8 @@ internal sealed class Hotkeys(ConfigFile configFile)
         ModifyVoicePitch =
             new(
                 configFile,
-                new(new(SECTION_NAME, "VoicePitch_Increase"), KeyCode.None),
                 new(new(SECTION_NAME, "VoicePitch_Decrease"), KeyCode.None),
+                new(new(SECTION_NAME, "VoicePitch_Increase"), KeyCode.None),
                 new(new(SECTION_NAME, "VoicePitch_Step"), 0.01f)
             );
 }
