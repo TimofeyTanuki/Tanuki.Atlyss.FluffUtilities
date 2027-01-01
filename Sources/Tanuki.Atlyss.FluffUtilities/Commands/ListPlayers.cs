@@ -46,10 +46,6 @@ internal sealed class ListPlayers : ICommand
                     :
                     ClientHelloService.ClientHelloData.TryGetValue(player, out Packets.ClientHello clientHello) ? clientHello.Version : string.Empty;
 
-            // Temporal Backward Compatibility
-            if (string.IsNullOrEmpty(pluginVersion))
-                pluginVersion = SteamMatchmaking.GetLobbyMemberData(Network.Tanuki.Instance.Providers.CurrentSteamLobby.SteamId, playerEntry.SteamId, "cc8615a7-47a4-4321-be79-11e36887b64a.ver");
-
             pluginVersion = string.IsNullOrEmpty(pluginVersion) ? string.Empty : Main.Translate("Commands.ListPlayers.FluffUtilities", pluginVersion);
 
             string globalNickname =

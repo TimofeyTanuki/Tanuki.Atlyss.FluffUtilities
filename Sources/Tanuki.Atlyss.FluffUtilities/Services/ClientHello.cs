@@ -90,9 +90,6 @@ public sealed class ClientHello
             Main.Instance.StartCoroutine(PlayUniversalPresenceOnJoin());
 
         packetsRouter.SendPacketToLobbyChat(clientHelloPacket);
-
-        // Temporal Backward Compatibility
-        SteamMatchmaking.SetLobbyData(Network.Tanuki.Instance.Providers.CurrentSteamLobby.SteamId, "cc8615a7-47a4-4321-be79-11e36887b64a.ver", $"{PluginInfo.VERSION}_DBG");
     }
 
     private void OnGameInitialized()
